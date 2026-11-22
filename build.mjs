@@ -1949,6 +1949,8 @@ ${secaoAvaliacoesLoja((c.lojas || []).map((x) => `${c.nome} ${x.regiao}`))}
 rmSync(SAIDA, { recursive: true, force: true });
 mkdirSync(SAIDA, { recursive: true });
 cpSync(join(RAIZ, 'assets'), join(SAIDA, 'assets'), { recursive: true });
+// Maikon 22/11: página só de consulta do cardápio iFood (pausados, preços de/por) para quem ajusta a Keeta — fora do menu e do sitemap, noindex
+if (existsSync(join(RAIZ, 'consulta-cardapio'))) cpSync(join(RAIZ, 'consulta-cardapio'), join(SAIDA, 'consulta-cardapio'), { recursive: true });
 if (CLIQUES_JS) writeFileSync(join(SAIDA, 'assets', 'cliques.js'), CLIQUES_JS); else rmSync(join(SAIDA, 'assets', 'cliques.js'), { force: true });
 {
   // Busca por CEP (assets/pedido.js): lojas com coordenadas e, de reserva, bairro -> loja (bairros.json).
